@@ -92,7 +92,7 @@ h1,h2,h3{font-family:var(--disp);line-height:1.04;letter-spacing:-.01em;margin:0
 @keyframes dioSwirl{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
 .dio .swirlband{animation:dioSwirl 4.5s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.dio .drift,.dio .tw,.dio .bob,.dio .steam,.dio .whirl,.dio .swirlband{animation:none}}
-.scrim{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 92%,transparent) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 34%,transparent 62%)}
+.scrim{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 96%,transparent) 0%,color-mix(in srgb,var(--bg) 72%,transparent) 30%,color-mix(in srgb,var(--bg) 30%,transparent) 48%,transparent 62%)}
 .copylayer{position:absolute;inset:0;z-index:10;pointer-events:none}
 .copy{position:absolute;left:clamp(20px,6vw,90px);top:50%;transform:translateY(-50%);width:min(44vw,520px);opacity:0;will-change:opacity,transform}
 .copy .num{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.14em;color:var(--ink-soft)}
@@ -930,7 +930,7 @@ const WORLD = {
       s.el.style.opacity=op;
       s.vis=op>0.001;
       s.el.style.visibility=s.vis?"visible":"hidden";
-      s.el.style.zIndex=(i===ci)?"40":String(20+Math.round(op*10));
+      s.el.style.zIndex=(i===ci)?"2":"1";   // keep scenes under the scrim + copy
 
       const c=copies[i],before=y<s.start,after=y>s.end;
       let cop;
@@ -958,7 +958,8 @@ const WORLD = {
   // virtual camera: scene zoom + per-layer parallax (the "flight")
   function applyCam(s,p){
     const k=s.cam, sc=k.s0+(k.s1-k.s0)*p;
-    s.svg.style.transform=reduce?"none":`scale(${sc.toFixed(4)}) translateY(${((p-.5)*-3).toFixed(2)}%)`;
+    const offX=isMobile()?0:7;   // keep the island right of the copy column on desktop
+    s.svg.style.transform=reduce?"none":`translateX(${offX}vw) scale(${sc.toFixed(4)}) translateY(${((p-.5)*-3).toFixed(2)}%)`;
     if(reduce)return;
     const amp=isMobile()?110:180;
     for(const L of s.layers){

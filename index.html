@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vida Jean Spot — Smoothies, Açaí Bowls & Crepes in Downers Grove, IL</title>
+<meta name="description" content="Family-run juice & smoothie spot in The Grove Shopping Center, Downers Grove. 4.9★ on Google (186 reviews). Smoothies, açaí bowls, protein crepes, waffles & guilt-free desserts. Order online for pickup or delivery.">
+<meta property="og:title" content="Vida Jean Spot — Healthy never tasted this happy">
+<meta property="og:description" content="4.9★ smoothies, açaí bowls, crepes & guilt-free treats in Downers Grove. Scroll to fly through our little world.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/de3d4963-fd3c-f011-a5f1-6045bd84ccf3.png">
+<link rel="icon" href="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/6300660d-581e-f011-8b3d-6045bd84ccf3.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Vida Jean Spot",
+"servesCuisine":["Smoothies","Juice","Açaí bowls","Crepes","Healthy"],
+"priceRange":"$10–20","telephone":"+1-630-910-1176","email":"ojaime25@icloud.com",
+"url":"https://vidajeanspot.com","menu":"https://vidajeanspot.com",
+"address":{"@type":"PostalAddress","streetAddress":"1202F 75th St","addressLocality":"Downers Grove","addressRegion":"IL","postalCode":"60516","addressCountry":"US"}}
+</script>
+<style>
+/* ============================================================
+   VIDA JEAN SPOT — scroll-world experience
+   Flight engine adapted from oso95/scroll-world (MIT license)
+   ============================================================ */
+:root{
+  --bg:#F7F1E4; --bg-deep:#F1E7D2; --ink:#28211A; --ink-soft:#6E6152;
+  --green:#2F7D4F; --matcha:#8FB98A; --mango:#F2A03D; --caramel:#C1793F;
+  --berry:#D94F70; --cream:#FFFDF7; --accent:var(--green);
+  --disp:"Fraunces",Georgia,serif; --body:"Inter",-apple-system,system-ui,sans-serif;
+  --rad:22px; --shadow:0 20px 60px -18px rgba(40,33,26,.22);
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--disp);line-height:1.04;letter-spacing:-.01em;margin:0}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:600;font-size:.95rem;padding:14px 26px;border-radius:999px;transition:transform .22s,box-shadow .22s,background .22s;cursor:pointer;border:0}
+.btn-primary{color:#fff;background:var(--green);box-shadow:0 14px 30px -12px rgba(47,125,79,.55)}
+.btn-primary:hover{transform:translateY(-2px);background:#276a42}
+.btn-dark{color:var(--cream);background:var(--ink)}
+.btn-dark:hover{transform:translateY(-2px)}
+.btn-ghost{color:var(--ink);border:1.6px solid rgba(40,33,26,.24);background:transparent}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--ink)}
+.btn-mango{color:#3d2a0e;background:var(--mango);box-shadow:0 14px 30px -12px rgba(242,160,61,.55)}
+.btn-mango:hover{transform:translateY(-2px)}
+
+/* ---------- header ---------- */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:200;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+.hdr.on{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(40,33,26,.08)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand img{height:44px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.18))}
+.brand b{font-family:var(--disp);font-weight:700;font-size:1.14rem;letter-spacing:.01em;white-space:nowrap}
+.brand small{display:block;font-size:.63rem;letter-spacing:.34em;font-weight:600;color:var(--ink-soft);text-transform:uppercase}
+.nav{display:flex;gap:2px;align-items:center}
+.nav a{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--ink-soft);padding:9px 15px;border-radius:999px;transition:color .2s,background .2s}
+.nav a:hover{color:var(--ink);background:rgba(40,33,26,.06)}
+.hdr .btn{padding:11px 22px;font-size:.9rem}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:210;background:transparent}
+.progress i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--green),var(--mango),var(--berry))}
+
+/* ---------- flight hero ---------- */
+#flight{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--bg)}
+.sky{position:absolute;inset:0;pointer-events:none}
+.sky::before{content:"";position:absolute;inset:-12%;background:
+  radial-gradient(58% 44% at 76% 14%,color-mix(in srgb,var(--mango) 16%,transparent),transparent 70%),
+  radial-gradient(48% 40% at 18% 82%,color-mix(in srgb,var(--matcha) 22%,transparent),transparent 72%),
+  linear-gradient(178deg,color-mix(in srgb,var(--matcha) 12%,var(--bg)),var(--bg) 58%,color-mix(in srgb,var(--mango) 9%,var(--bg)))}
+.pt{position:absolute;border-radius:50%;opacity:0;animation:drift linear infinite}
+@keyframes drift{0%{opacity:0;transform:translate(0,14vh) scale(var(--s,1)) rotate(0)}14%{opacity:.5}86%{opacity:.4}100%{opacity:0;transform:translate(5vw,-20vh) scale(var(--s,1)) rotate(200deg)}}
+.scene{position:absolute;inset:0;opacity:0;will-change:opacity}
+.scene .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 44%;will-change:transform}
+.scene video.media{z-index:2}
+.scene.has-clip img.media{opacity:0}
+.scrim{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 92%,transparent) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 34%,transparent 62%)}
+.copylayer{position:absolute;inset:0;z-index:10;pointer-events:none}
+.copy{position:absolute;left:clamp(20px,6vw,90px);top:50%;transform:translateY(-50%);width:min(44vw,520px);opacity:0;will-change:opacity,transform}
+.copy .num{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.14em;color:var(--ink-soft)}
+.copy h1,.copy h2{font-size:clamp(2.3rem,4.9vw,4rem);margin-top:14px;text-shadow:0 2px 26px color-mix(in srgb,var(--bg) 78%,transparent)}
+.copy .eyebrow{margin-top:20px}
+.copy p{margin:16px 0 0;font-size:clamp(1rem,1.3vw,1.16rem);line-height:1.6;color:color-mix(in srgb,var(--ink) 80%,var(--ink-soft));max-width:42ch;text-shadow:0 1px 14px color-mix(in srgb,var(--bg) 90%,transparent)}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 0;padding:0}
+.tags li{font-size:.82rem;font-weight:600;color:color-mix(in srgb,var(--accent) 72%,#000);padding:8px 15px;border-radius:999px;background:color-mix(in srgb,var(--accent) 13%,var(--cream));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.copy .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;pointer-events:auto}
+.rail{position:absolute;right:clamp(16px,2.6vw,34px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:20px}
+.rail button{position:relative;width:14px;height:14px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.rail button i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--accent) 38%,transparent);transition:all .3s}
+.rail button.on i{background:var(--accent);transform:scale(1.45);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 20%,transparent)}
+.rail span{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.76rem;font-weight:600;background:color-mix(in srgb,var(--cream) 88%,transparent);padding:5px 11px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;border:1px solid rgba(40,33,26,.1)}
+.rail button:hover span,.rail button.on span{opacity:1}
+.hint{position:absolute;left:50%;bottom:26px;z-index:20;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);transition:opacity .3s}
+.hint i{width:22px;height:34px;border-radius:12px;border:2px solid rgba(40,33,26,.26);position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;border-radius:2px;background:var(--accent);transform:translateX(-50%);animation:wheel 1.7s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;top:6px}40%{opacity:1}100%{opacity:0;top:17px}}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--ink);color:var(--cream);overflow:hidden;padding:15px 0;position:relative;z-index:5}
+.ticker .lane{display:flex;gap:48px;white-space:nowrap;width:max-content;animation:lane 30s linear infinite}
+@keyframes lane{to{transform:translateX(-50%)}}
+.ticker span{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem;letter-spacing:.04em}
+.ticker .st{color:var(--mango)}
+@media (prefers-reduced-motion:reduce){.ticker .lane{animation:none}}
+
+/* ---------- sections ---------- */
+section{position:relative}
+.sec{padding:clamp(70px,9vw,120px) 0}
+.sec-head{max-width:640px;margin-bottom:clamp(34px,5vw,56px)}
+.sec-head h2{font-size:clamp(2rem,3.8vw,3.1rem);margin-top:14px}
+.sec-head p{color:var(--ink-soft);font-size:1.05rem;line-height:1.65;margin:14px 0 0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* best sellers */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--cream);border-radius:var(--rad);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .3s}
+.card:hover{transform:translateY(-6px)}
+.card .ph{aspect-ratio:4/3.4;overflow:hidden;background:var(--bg-deep)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.card:hover .ph img{transform:scale(1.06)}
+.card .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .rw{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.card h3{font-size:1.28rem}
+.card .pr{font-family:var(--disp);font-weight:700;color:var(--green);font-size:1.15rem;white-space:nowrap}
+.card p{margin:0;color:var(--ink-soft);font-size:.93rem;line-height:1.55}
+.card .tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:2px}
+
+/* menu */
+#menu .panel{background:var(--cream);border-radius:var(--rad);box-shadow:var(--shadow);overflow:hidden}
+#menu details{border-bottom:1px solid rgba(40,33,26,.08)}
+#menu details:last-child{border-bottom:0}
+#menu summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 28px;cursor:pointer;font-family:var(--disp);font-weight:600;font-size:1.22rem}
+#menu summary::-webkit-details-marker{display:none}
+#menu summary .cnt{font-family:var(--body);font-size:.8rem;font-weight:600;color:var(--ink-soft);background:var(--bg);padding:5px 12px;border-radius:999px}
+#menu summary .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);transition:transform .3s;flex:none}
+#menu details[open] summary .ic{transform:rotate(45deg)}
+#menu .items{display:grid;grid-template-columns:1fr 1fr;gap:2px 40px;padding:2px 28px 26px}
+#menu .it{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px dashed rgba(40,33,26,.12);font-size:.95rem}
+#menu .it b{font-weight:500}
+#menu .it i{flex:1;border-bottom:0;min-width:14px}
+#menu .it em{font-style:normal;font-weight:700;color:var(--green);font-family:var(--disp)}
+.menu-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;justify-content:center}
+
+/* gallery */
+#gallery{background:var(--bg-deep)}
+.masonry{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:130px;gap:16px}
+.masonry a{border-radius:18px;overflow:hidden;display:block;position:relative;box-shadow:var(--shadow)}
+.masonry img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.6,.2,1)}
+.masonry a:hover img{transform:scale(1.07)}
+.m-a{grid-row:span 3}.m-b{grid-row:span 4}.m-c{grid-row:span 2}.m-d{grid-row:span 3}
+.m-e{grid-row:span 3}.m-f{grid-row:span 2}
+
+/* reviews */
+#reviews .grid{display:grid;grid-template-columns:.9fr 1.6fr;gap:clamp(26px,4vw,60px);align-items:start}
+.score{background:var(--ink);color:var(--cream);border-radius:var(--rad);padding:clamp(28px,3.4vw,44px);position:sticky;top:110px}
+.score .big{font-family:var(--disp);font-size:clamp(4rem,7vw,5.6rem);font-weight:700;line-height:1}
+.score .stars{color:var(--mango);font-size:1.5rem;letter-spacing:3px;margin:8px 0 4px}
+.score p{color:rgba(255,253,247,.72);margin:6px 0 0;font-size:.95rem;line-height:1.55}
+.score .bars{margin:20px 0 6px;display:grid;gap:7px}
+.score .bar{display:flex;align-items:center;gap:10px;font-size:.78rem;color:rgba(255,253,247,.65)}
+.score .bar i{flex:1;height:7px;border-radius:99px;background:rgba(255,253,247,.14);overflow:hidden;position:relative}
+.score .bar i::after{content:"";position:absolute;inset:0;transform-origin:left;background:var(--mango);border-radius:99px;transform:scaleX(var(--v))}
+.score .btn{margin-top:22px;width:100%}
+.rev-list{display:grid;gap:18px}
+.rev{background:var(--cream);border-radius:var(--rad);padding:26px 28px;box-shadow:var(--shadow)}
+.rev .top{display:flex;align-items:center;gap:13px;margin-bottom:12px}
+.rev .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-size:1.05rem;flex:none}
+.rev b{display:block;font-size:.98rem}
+.rev .meta{font-size:.8rem;color:var(--ink-soft)}
+.rev .st{color:var(--mango);font-size:.95rem;letter-spacing:2px}
+.rev p{margin:0;line-height:1.65;color:color-mix(in srgb,var(--ink) 86%,var(--ink-soft));font-size:.97rem}
+.rev .reply{margin-top:14px;padding:13px 16px;border-left:3px solid var(--matcha);background:var(--bg);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--ink-soft)}
+.quotes{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+.quotes span{font-size:.86rem;font-weight:500;background:var(--cream);border:1px solid rgba(40,33,26,.1);padding:10px 16px;border-radius:999px;color:var(--ink-soft)}
+
+/* story */
+#story .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center}
+#story .ph{border-radius:var(--rad);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/4.6}
+#story .ph img{width:100%;height:100%;object-fit:cover}
+#story p{color:var(--ink-soft);line-height:1.75;font-size:1.04rem;margin:16px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chips span{font-size:.85rem;font-weight:600;padding:9px 16px;border-radius:999px;background:var(--cream);box-shadow:0 6px 18px -8px rgba(40,33,26,.25)}
+
+/* visit */
+#visit{background:var(--ink);color:var(--cream)}
+#visit .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,4.5vw,64px);align-items:stretch}
+#visit .eyebrow{color:var(--mango)}#visit .eyebrow::before{background:var(--mango)}
+#visit h2{color:var(--cream)}
+#visit .rows{margin-top:30px;display:grid;gap:4px}
+#visit .row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,253,247,.12)}
+#visit .row .ic{width:42px;height:42px;border-radius:12px;background:rgba(255,253,247,.08);display:grid;place-items:center;flex:none;font-size:1.1rem}
+#visit .row b{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,253,247,.55);margin-bottom:3px;font-weight:600}
+#visit .row a{color:var(--cream);text-decoration:none;font-size:1.02rem}
+#visit .row a:hover{color:var(--mango)}
+#visit .row span{font-size:1.02rem}
+#visit .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.map{border-radius:var(--rad);overflow:hidden;min-height:380px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);filter:saturate(.92)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+
+/* gift */
+#gift .in{background:linear-gradient(120deg,var(--green),#1f5c38 55%,#17462b);border-radius:calc(var(--rad) + 6px);padding:clamp(36px,5vw,60px);display:flex;align-items:center;justify-content:space-between;gap:26px;color:var(--cream);box-shadow:var(--shadow);position:relative;overflow:hidden}
+#gift .in::after{content:"🎁";position:absolute;right:-10px;bottom:-26px;font-size:9rem;opacity:.16;transform:rotate(-12deg)}
+#gift h2{color:var(--cream);font-size:clamp(1.7rem,3vw,2.4rem)}
+#gift p{color:rgba(255,253,247,.8);margin:10px 0 0;max-width:46ch;line-height:1.6}
+
+/* footer */
+footer{background:#1C1712;color:rgba(255,253,247,.75);padding:56px 0 110px}
+footer .grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+footer .brand b{color:var(--cream)}
+footer nav{display:grid;gap:9px}
+footer nav a{color:rgba(255,253,247,.65);text-decoration:none;font-size:.93rem}
+footer nav a:hover{color:var(--mango)}
+footer .tiny{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,253,247,.1);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.78rem;color:rgba(255,253,247,.4)}
+footer .tiny a{color:rgba(255,253,247,.55)}
+
+/* mobile CTA bar */
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:300;display:none;gap:10px;opacity:0;transform:translateY(80px);transition:opacity .35s,transform .35s}
+.mbar.on{opacity:1;transform:none}
+.mbar .btn{flex:1;padding:15px 10px;font-size:.95rem;box-shadow:0 18px 40px -10px rgba(0,0,0,.35)}
+
+@media (max-width:1020px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  #reviews .grid,#story .grid,#visit .grid{grid-template-columns:1fr}
+  .score{position:static}
+  .masonry{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px}
+}
+@media (max-width:860px){
+  .nav{display:none}
+  .hdr .btn{display:none}
+  .brand img{height:38px}
+  .copy{left:5vw;right:5vw;top:auto;bottom:calc(clamp(58px,12dvh,110px) + env(safe-area-inset-bottom));transform:none;width:auto}
+  .copy h1,.copy h2{font-size:clamp(2rem,8vw,2.8rem)}
+  .scrim{background:linear-gradient(0deg,var(--bg) 6%,color-mix(in srgb,var(--bg) 72%,transparent) 42%,transparent 72%)}
+  .rail{right:8px;gap:15px}.rail span{display:none}
+  .mbar{display:flex}
+  .cards{grid-template-columns:1fr}
+  #menu .items{grid-template-columns:1fr}
+  #gift .in{flex-direction:column;align-items:flex-start}
+  footer{padding-bottom:150px}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{transition:none;opacity:1;transform:none}
+  .pt{display:none}.hint i::after{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><i id="prog"></i></div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="#top">
+      <img src="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/6300660d-581e-f011-8b3d-6045bd84ccf3.png" alt="Vida Jean Spot logo">
+      <span><b>VIDA JEAN</b><small>SPOT · DOWNERS GROVE</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#flight">The World</a>
+      <a href="#best">Best Sellers</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-primary" href="https://online.skytab.com/70e51576360aa4e2e7c6f75daec65c94" target="_blank" rel="noopener">Order Online</a>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<!-- ================= SCROLL-WORLD FLIGHT ================= -->
+<section id="flight" aria-label="Fly through the world of Vida Jean Spot">
+  <div class="stage" id="stage">
+    <div class="sky" id="sky"></div>
+    <!-- scenes injected by engine -->
+    <div class="scrim"></div>
+    <div class="copylayer" id="copylayer"></div>
+    <div class="rail" id="rail"></div>
+    <div class="hint" id="hint"><span>scroll to fly in</span><i></i></div>
+  </div>
+</section>
+
+<!-- ================= TICKER ================= -->
+<div class="ticker" aria-hidden="true"><div class="lane" id="lane">
+  <span><span class="st">★ 4.9</span> on Google — 186 reviews</span><span>Smoothies · Açaí · Crepes · Waffles</span><span>Fresh fruit, blended daily</span><span>Dine-in · Curbside · Delivery</span><span>The Grove Shopping Center</span><span>Guilt-free desserts & protein donuts</span>
+</div></div>
+
+<!-- ================= BEST SELLERS ================= -->
+<section id="best" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Fan favorites</span>
+      <h2>The cups people drive across town for.</h2>
+      <p>Every smoothie is blended to order with real fruit — and topped like it's a special occasion.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="ph"><img loading="lazy" src="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/de3d4963-fd3c-f011-a5f1-6045bd84ccf3.png" alt="Caramel smoothie with dome lid and Vida Jean sticker"></div>
+        <div class="bd">
+          <span class="tag" style="background:#F9E7CF;color:#8a5a1d">Most loved</span>
+          <div class="rw"><h3>Banana Caramel Pecan</h3><span class="pr">$9–13</span></div>
+          <p>Caramel-swirled, crowned with cookie dust. Comes in 16, 24 or 32 oz — regulars go 24.</p>
+        </div>
+      </article>
+      <article class="card reveal" style="transition-delay:.08s">
+        <div class="ph"><img loading="lazy" src="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/c753136a-fd3c-f011-a5f1-6045bd84ccf3.png" alt="Aloha Piña Colada smoothie with pineapple and mini donut"></div>
+        <div class="bd">
+          <span class="tag" style="background:#E4F0E0;color:#2F7D4F">Reviewer pick</span>
+          <div class="rw"><h3>Aloha Piña Colada</h3><span class="pr">$9–13</span></div>
+          <p>Pineapple + coconut, topped with a protein mini donut. A whole vacation in a cup.</p>
+        </div>
+      </article>
+      <article class="card reveal" style="transition-delay:.16s">
+        <div class="ph"><img loading="lazy" src="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/fd05b1b2-fd3c-f011-a5f1-6045bd84ccf3.png" alt="Vida Jean coffee cup with blueberry muffin"></div>
+        <div class="bd">
+          <span class="tag" style="background:#F7DDE3;color:#B23A56">Morning ritual</span>
+          <div class="rw"><h3>Coffee + Guilt-Free Muffin</h3><span class="pr">$6 + $3.50</span></div>
+          <p>House blend, matcha or caramel macchiato — with a blueberry muffin that tastes like a treat, not a cheat.</p>
+        </div>
+      </article>
+    </div>
+    <div class="menu-cta reveal">
+      <a class="btn btn-primary" href="https://online.skytab.com/70e51576360aa4e2e7c6f75daec65c94" target="_blank" rel="noopener">Order pickup or delivery</a>
+      <a class="btn btn-ghost" href="#menu">Browse the full menu ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section id="menu" class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The full menu</span>
+      <h2>Something wholesome for every craving.</h2>
+      <p>Real prices, straight from the shop. Tap a category to explore — then order online and it's waiting for you.</p>
+    </div>
+    <div class="panel reveal" id="menu-panel"><!-- menu injected --></div>
+    <div class="menu-cta reveal">
+      <a class="btn btn-dark" href="https://online.skytab.com/70e51576360aa4e2e7c6f75daec65c94" target="_blank" rel="noopener">Start an order</a>
+      <a class="btn btn-ghost" href="tel:+16309101176">Call (630) 910-1176</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section id="gallery" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Our gallery</span>
+      <h2>Made fresh. Styled with love.</h2>
+      <p>Straight from the counter at The Grove — no filters needed.</p>
+    </div>
+    <div class="masonry reveal" id="masonry"><!-- gallery injected --></div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section id="reviews" class="sec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">From Google reviews</span>
+      <h2>Downers Grove keeps coming back.</h2>
+    </div>
+    <div class="grid">
+      <aside class="score reveal">
+        <div class="big">4.9</div>
+        <div class="stars">★★★★★</div>
+        <p><b style="color:var(--cream)">186 Google reviews</b><br>Juice shop · $10–20 · The Grove Shopping Center</p>
+        <div class="bars">
+          <div class="bar">5<i style="--v:.93"></i></div>
+          <div class="bar">4<i style="--v:.05"></i></div>
+          <div class="bar">3<i style="--v:.02"></i></div>
+          <div class="bar">2<i style="--v:0"></i></div>
+          <div class="bar">1<i style="--v:0"></i></div>
+        </div>
+        <a class="btn btn-mango" href="https://www.google.com/maps/place/Vida+Jean+Spot/@41.7520681,-88.0140341,17z/" target="_blank" rel="noopener">Read all 186 reviews</a>
+      </aside>
+      <div class="rev-list">
+        <article class="rev reveal">
+          <div class="top">
+            <span class="av" style="background:var(--berry)">A</span>
+            <div><b>Angelina Rose</b><span class="meta">Local Guide · 3 weeks ago</span></div>
+            <span class="st" style="margin-left:auto">★★★★★</span>
+          </div>
+          <p>"Definitely coming back again soon! The owner was very sweet and helpful. She recommended me this green smoothie… and I loved it!! The dulce de leche protein mini donut was also very tasty."</p>
+          <div class="reply">💬 Owner: "Always happy to serve you and prepare your smoothie or pastries. Blessings."</div>
+        </article>
+        <article class="rev reveal" style="transition-delay:.08s">
+          <div class="top">
+            <span class="av" style="background:var(--green)">R</span>
+            <div><b>Renee Porter</b><span class="meta">Local Guide · 6 months ago</span></div>
+            <span class="st" style="margin-left:auto">★★★★★</span>
+          </div>
+          <p>"Beautiful space, lovely owner and delicious healthy options using great ingredients. My husband had the Chi Bean Smoothie, daughter had the Piña Colada, and I had an açaí bowl… All of them were delicious."</p>
+        </article>
+        <article class="rev reveal" style="transition-delay:.16s">
+          <div class="top">
+            <span class="av" style="background:var(--mango)">M</span>
+            <div><b>Melissa C</b><span class="meta">Local Guide · 4 months ago</span></div>
+            <span class="st" style="margin-left:auto">★★★★★</span>
+          </div>
+          <p>"Such a cute place inside! The woman who owns it was very nice and welcoming. I asked if I could add chocolate and she had no problem doing that at all."</p>
+        </article>
+        <div class="quotes reveal">
+          <span>"Waaaaay better smoothies than ur generic smoothie place"</span>
+          <span>"Owner super helpful and gave plenty of samples!"</span>
+          <span>"Can't wait to go back for coffee, waffles, crepes, and bowls!"</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STORY ================= -->
+<section id="story" class="sec" style="padding-top:0">
+  <div class="wrap grid" style="display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center">
+    <div class="reveal">
+      <span class="eyebrow">Our story</span>
+      <h2 style="font-size:clamp(2rem,3.6vw,3rem);margin-top:14px">Food that nourishes body <em style="font-style:italic;color:var(--green)">and</em> soul.</h2>
+      <p>Vida Jean Spot is a family-run haven for the health-conscious in Downers Grove. Every smoothie, bowl and crepe is made with love from the freshest ingredients — sourced locally whenever possible.</p>
+      <p>Come for the Green Machine, stay for the selfie wall. This is where healthy and happy come together.</p>
+      <div class="chips">
+        <span>🥭 Real fruit, blended to order</span>
+        <span>🍩 Guilt-free pastries</span>
+        <span>💪 Protein add-ins & workout drinks</span>
+        <span>👑 Family owned</span>
+      </div>
+    </div>
+    <div class="ph reveal" style="border-radius:22px;overflow:hidden;box-shadow:var(--shadow)">
+      <img loading="lazy" src="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/f2822aa3-fd3c-f011-a5f1-6045bd84ccf3.png" alt="Signature Vida Jean Spot smoothie">
+    </div>
+  </div>
+</section>
+
+<!-- ================= GIFT CARDS ================= -->
+<section id="gift" class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="in reveal">
+      <div>
+        <span class="eyebrow" style="color:#CDEBd8">Give the gift of Vida</span>
+        <h2>Gift cards for your favorite healthy human.</h2>
+        <p>Digital gift cards, delivered instantly. Smoothies make excellent presents.</p>
+      </div>
+      <a class="btn" style="background:var(--cream);color:var(--ink);flex:none" href="https://services.shift4.com/gc/VIDAJEANSPOT" target="_blank" rel="noopener">Buy a gift card</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISIT ================= -->
+<section id="visit" class="sec">
+  <div class="wrap grid">
+    <div class="reveal">
+      <span class="eyebrow">Visit us</span>
+      <h2 style="font-size:clamp(2rem,3.6vw,3rem);margin-top:14px">Find us in The Grove.</h2>
+      <div class="rows">
+        <div class="row"><div class="ic">📍</div><div><b>Address</b><a href="https://www.google.com/maps/dir/?api=1&destination=Vida+Jean+Spot+1202F+75th+St+Downers+Grove+IL+60516" target="_blank" rel="noopener">1202F 75th St, Downers Grove, IL 60516</a></div></div>
+        <div class="row"><div class="ic">🕙</div><div><b>Hours</b><span>Opens 10 AM — <a href="https://www.google.com/maps/place/Vida+Jean+Spot/@41.7520681,-88.0140341,17z/" target="_blank" rel="noopener">check today's hours</a></span></div></div>
+        <div class="row"><div class="ic">📞</div><div><b>Phone</b><a href="tel:+16309101176">(630) 910-1176</a></div></div>
+        <div class="row"><div class="ic">✉️</div><div><b>Email</b><a href="mailto:ojaime25@icloud.com">ojaime25@icloud.com</a></div></div>
+        <div class="row"><div class="ic">🥤</div><div><b>Service</b><span>Dine-in · Curbside pickup · No-contact delivery</span></div></div>
+      </div>
+      <div class="cta">
+        <a class="btn btn-mango" href="https://www.google.com/maps/dir/?api=1&destination=Vida+Jean+Spot+1202F+75th+St+Downers+Grove+IL+60516" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn" style="border:1.6px solid rgba(255,253,247,.3);color:var(--cream)" href="https://online.skytab.com/70e51576360aa4e2e7c6f75daec65c94" target="_blank" rel="noopener">Order ahead</a>
+      </div>
+    </div>
+    <div class="map reveal">
+      <iframe title="Map to Vida Jean Spot" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Vida+Jean+Spot,+1202F+75th+St,+Downers+Grove,+IL+60516&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <a class="brand" href="#top" style="text-decoration:none">
+        <img src="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/6300660d-581e-f011-8b3d-6045bd84ccf3.png" alt="" style="height:46px">
+        <span><b>VIDA JEAN</b><small style="color:rgba(255,253,247,.45)">SPOT · EST. DOWNERS GROVE</small></span>
+      </a>
+      <nav>
+        <a href="#best">Best Sellers</a>
+        <a href="#menu">Menu</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <nav>
+        <a href="https://online.skytab.com/70e51576360aa4e2e7c6f75daec65c94" target="_blank" rel="noopener">Order Online</a>
+        <a href="https://services.shift4.com/gc/VIDAJEANSPOT" target="_blank" rel="noopener">Gift Cards</a>
+        <a href="https://www.instagram.com/vidajeanspot/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://vidajeanspot.com" target="_blank" rel="noopener">vidajeanspot.com</a>
+      </nav>
+    </div>
+    <div class="tiny">
+      <span>© 2026 Vida Jean Spot · 1202F 75th St, Downers Grove, IL</span>
+      <span>Scroll experience adapted from <a href="https://github.com/oso95/scroll-world" target="_blank" rel="noopener">scroll-world</a> (MIT)</span>
+    </div>
+  </div>
+</footer>
+
+<!-- mobile CTA -->
+<div class="mbar" id="mbar">
+  <a class="btn btn-ghost" style="background:var(--cream)" href="tel:+16309101176">📞 Call</a>
+  <a class="btn btn-primary" href="https://online.skytab.com/70e51576360aa4e2e7c6f75daec65c94" target="_blank" rel="noopener">Order Online</a>
+</div>
+
+<script>
+/* ============================================================
+   Flight engine — adapted from oso95/scroll-world scrub-engine.js (MIT).
+   Scroll drives a pre-rendered camera flight (video scrub via blob,
+   frame-locked seams, crossfades). When clips are absent (or on
+   phones / reduced-motion) it falls back to a still-image "dive"
+   (scale/parallax choreography) so the page always works.
+   ============================================================ */
+const CDN = "https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/";
+const WORLD = {
+  // stills = AI diorama scenes (Higgsfield). clips = camera-flight legs.
+  // Filled in after generation; nulls are handled gracefully.
+  sections: [
+    { id:"spot", label:"The Spot", accent:"#2F7D4F",
+      still: null, clip: null, w: 1.75, linger: .35,
+      kb: { s0: 1.02, s1: 1.62, ox: "50%", oy: "58%" },
+      eyebrow: "The Grove Shopping Center · Downers Grove",
+      title: "Healthy, happy, in every sip.",
+      body: "A family-run juice & smoothie spot where wholesome actually tastes like a treat. Scroll to fly inside.",
+      tags: ["★ 4.9 on Google — 186 reviews", "Blended fresh daily", "Family owned"] },
+    { id:"craft", label:"The Craft", accent:"#C1793F",
+      still: null, clip: null, w: 1.75, linger: .35,
+      kb: { s0: 1.1, s1: 1.55, ox: "46%", oy: "40%" },
+      eyebrow: "Smoothies · Açaí · Crepes · Waffles",
+      title: "Blended fresh. Made with love.",
+      body: "The freshest ingredients, sourced locally whenever possible — spun into smoothies, bowls, crepes and guilt-free treats.",
+      tags: ["Real fruit only", "Protein everything", "Guilt-free desserts"] },
+    { id:"cup", label:"Your Cup", accent:"#D94F70",
+      still: null, clip: null, w: 2.1, linger: .45,
+      kb: { s0: 1.4, s1: 1.04, ox: "50%", oy: "46%" },
+      eyebrow: "One perfect cup",
+      title: "Your new daily ritual.",
+      body: "Order ahead — it's blended when you walk in. Pickup, curbside or delivery to your door.",
+      tags: [],
+      cta: { primary: { label:"Order Online", href:"https://online.skytab.com/70e51576360aa4e2e7c6f75daec65c94" },
+             secondary:{ label:"See the menu ↓", href:"#best" } } }
+  ],
+  crossfade: .14
+};
+
+(function mountFlight(){
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const coarse = matchMedia("(hover: none) and (pointer: coarse)").matches;
+  const isMobile = () => coarse || matchMedia("(max-width: 860px)").matches;
+  const useVideo = () => !reduce && !isMobile();   // phones get the light still-dive
+
+  const S = WORLD.sections, N = S.length;
+  const flight = document.getElementById("flight");
+  const stage = document.getElementById("stage");
+  const copylayer = document.getElementById("copylayer");
+  const rail = document.getElementById("rail");
+  const hint = document.getElementById("hint");
+  const sky = document.getElementById("sky");
+  const clamp = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+  const smooth = x=>{x=clamp(x);return x*x*(3-2*x)};
+  const lingerEase=(x,L)=>{L=clamp(L);const c=x-.5;return (1-L)*x+L*(4*c*c*c+.5)};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  // particles
+  if(!reduce && !coarse){
+    const seeds=[7,23,41,58,71,88,12,34,52,66,83,95,18,29,47,63,77,91];
+    for(let k=0;k<14;k++){
+      const p=document.createElement("i");p.className="pt";
+      const sc=(.4+((seeds[(k*5)%18]%60)/60)).toFixed(2);
+      p.style.cssText=`left:${seeds[k%18]}vw;top:${(seeds[(k*3)%18]*1.3)%100}vh;width:11px;height:11px;--s:${sc};
+        background:${k%3?"radial-gradient(circle at 35% 30%,var(--matcha),#4c7d49)":"transparent"};
+        ${k%3?"":"border:2px solid color-mix(in srgb,var(--mango) 60%,transparent)"};
+        animation-duration:${14+(seeds[(k*7)%18]%20)}s;animation-delay:-${seeds[(k*2)%18]%14}s`;
+      sky.appendChild(p);
+    }
+  }
+
+  // scenes + copy + rail
+  const copies=[],dots=[];
+  S.forEach((s,i)=>{
+    const sc=document.createElement("div");sc.className="scene";sc.style.setProperty("--accent",s.accent);
+    const img=document.createElement("img");img.className="media";img.alt="";img.decoding="async";
+    if(s.still) img.src=s.still;
+    sc.appendChild(img);
+    stage.insertBefore(sc, stage.querySelector(".scrim"));
+    Object.assign(s,{el:sc,img,video:null,ready:false,loading:false,cur:0,target:0});
+
+    const c=document.createElement("article");c.className="copy";c.style.setProperty("--accent",s.accent);
+    c.innerHTML=`<span class="num">${String(i+1).padStart(2,"0")} / ${String(N).padStart(2,"0")}</span>
+      <span class="eyebrow">${esc(s.eyebrow)}</span>
+      ${i===0?`<h1>${esc(s.title)}</h1>`:`<h2>${esc(s.title)}</h2>`}
+      <p>${esc(s.body)}</p>
+      ${s.tags.length?`<ul class="tags">${s.tags.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
+      ${s.cta?`<div class="cta"><a class="btn btn-primary" target="_blank" rel="noopener" href="${s.cta.primary.href}">${s.cta.primary.label}</a>
+        <a class="btn btn-ghost" href="${s.cta.secondary.href}">${s.cta.secondary.label}</a></div>`:""}`;
+    copylayer.appendChild(c);copies.push(c);
+
+    const d=document.createElement("button");d.setAttribute("aria-label",s.label);
+    d.innerHTML=`<span>${esc(s.label)}</span><i></i>`;d.style.setProperty("--accent",s.accent);
+    d.addEventListener("click",()=>{window.scrollTo({top:flight.offsetTop+(s.start+s.end)/2,behavior:reduce?"auto":"smooth"})});
+    rail.appendChild(d);dots.push(d);
+  });
+
+  let vh=innerHeight,total=0,active=-1,ticking=false,laidW=innerWidth;
+  function layout(){
+    vh=innerHeight;laidW=innerWidth;let off=0;
+    S.forEach(s=>{s.start=off*vh;off+=s.w;s.end=off*vh});
+    total=off;
+    flight.style.height=(total*vh+vh)+"px";
+    read();
+  }
+
+  function loadClip(s){
+    if(!useVideo()||s.loading||!s.clip)return;
+    s.loading=true;
+    fetch(s.clip).then(r=>r.ok?r.blob():Promise.reject(0))
+      .then(b=>{
+        const v=document.createElement("video");v.className="media";
+        v.muted=true;v.playsInline=true;v.preload="auto";
+        v.setAttribute("muted","");v.setAttribute("playsinline","");
+        v.src=URL.createObjectURL(b);
+        v.addEventListener("loadedmetadata",()=>{s.ready=true;read()});
+        v.addEventListener("seeked",()=>{s.el.classList.add("has-clip")},{once:true});
+        v.addEventListener("loadeddata",()=>{try{v.pause()}catch(e){}});
+        s.el.appendChild(v);s.video=v;
+      })
+      .catch(()=>{ // CORS/network fallback: direct src (byte-range seeking)
+        try{
+          const v=document.createElement("video");v.className="media";
+          v.muted=true;v.playsInline=true;v.preload="auto";v.crossOrigin="anonymous";
+          v.setAttribute("muted","");v.setAttribute("playsinline","");
+          v.src=s.clip;
+          v.addEventListener("loadedmetadata",()=>{if(v.seekable.length&&v.seekable.end(0)>0){s.ready=true;read()}});
+          v.addEventListener("seeked",()=>{s.el.classList.add("has-clip")},{once:true});
+          s.el.appendChild(v);s.video=v;
+        }catch(e){s.loading=false}
+      });
+  }
+
+  function read(){
+    const y=clamp(scrollY-flight.offsetTop,0,1e9);
+    const inFlight=scrollY<flight.offsetTop+flight.offsetHeight;
+    const fade=WORLD.crossfade*vh*(1/WORLD.crossfade*0.14+1); // ≈ .14vh band + a touch
+    let ci=0;
+    for(let i=0;i<N;i++) if(y>=S[i].start) ci=i;
+
+    for(let i=0;i<N;i++){
+      const s=S[i];
+      if(inFlight && y>s.start-1.7*vh && y<s.end+1.7*vh) loadClip(s);
+      const local=clamp((y-s.start)/(s.end-s.start));
+      s.target=s.linger?lingerEase(local,s.linger):local;
+      let out=0;
+      if(y<s.start)out=s.start-y;else if(y>s.end)out=y-s.end;
+      const op=smooth(1-out/fade);
+      s.el.style.opacity=op;
+      s.el.style.zIndex=(i===ci)?"40":String(20+Math.round(op*10));
+      if(!s.ready){ // Ken Burns dive on the still
+        const k=s.kb,scv=k.s0+(k.s1-k.s0)*s.target;
+        s.img.style.transformOrigin=`${k.ox} ${k.oy}`;
+        s.img.style.transform=reduce?"none":`scale(${scv.toFixed(4)}) translateY(${((s.target-.5)*-2.5).toFixed(2)}%)`;
+      }
+      const c=copies[i],before=y<s.start,after=y>s.end;
+      let cop;
+      if(i===0)cop=after?0:smooth(1-local/.6);
+      else if(i===N-1)cop=before?0:smooth(local/.42);
+      else cop=(before||after)?0:smooth(1-Math.abs(local-.5)/.5);
+      c.style.opacity=cop;
+      c.style.transform=reduce?"none":`translateY(calc(${isMobile()?"0px":"-50%"} + ${((.5-local)*3.4).toFixed(2)}vh))`;
+      c.style.pointerEvents=cop>.5?"auto":"none";
+    }
+
+    const near=ci;
+    if(near!==active){
+      active=near;
+      dots.forEach((d,k)=>d.classList.toggle("on",k===near));
+      document.documentElement.style.setProperty("--accent",S[near].accent);
+    }
+    hint.style.opacity=clamp(1-y/(0.5*vh));
+    document.getElementById("prog").style.transform=`scaleX(${clamp(scrollY/(document.body.scrollHeight-vh))})`;
+    ticking=false;
+  }
+
+  function raf(){
+    const eps=isMobile()?0.02:0.008;
+    for(let i=0;i<N;i++){
+      const s=S[i];
+      if(!s.ready||!s.video)continue;
+      if(s.video.seeking)continue;               // coalesce seeks
+      s.cur+=(s.target-s.cur)*(reduce?1:0.16);
+      const dur=s.video.duration||1;
+      const t=clamp(s.cur,0,.999)*dur;
+      if(Math.abs(s.video.currentTime-t)>eps){try{s.video.currentTime=t}catch(e){}}
+    }
+    requestAnimationFrame(raf);
+  }
+
+  addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(read)}},{passive:true});
+  addEventListener("resize",()=>{if(coarse&&innerWidth===laidW)return;layout()});
+  addEventListener("orientationchange",layout);
+  addEventListener("load",layout);
+  layout();requestAnimationFrame(raf);
+})();
+
+/* ---------- menu ---------- */
+const MENU = [
+ ["Smoothies","16 / 24 / 32 oz",[
+  ["Vida Green Machine","$9 / $11 / $13"],["Mango Madness","$9 / $11 / $13"],["Strawberry Banana","$9 / $11 / $13"],
+  ["Aloha Piña Colada","$9 / $11 / $13"],["Banana Caramel Pecan","$9 / $11 / $13"],["Banana Split","$9 / $11 / $13"],
+  ["Almond Joy","$9 / $11 / $13"],["Blueberry Muffin","$9 / $11 / $13"],["Butter Pecan","$9 / $11 / $13"],
+  ["Chi Bean","$9 / $11 / $13"],["Cinnamon Roll","$9 / $11 / $13"],["Coconut Cream Pie","$9 / $11 / $13"],
+  ["Green Smoothie","$9 / $11 / $13"],["Hazelnut Latte","$9 / $11 / $13"],["Oatmeal Raisin Cookie","$9 / $11 / $13"],
+  ["OJ Dreamsicle","$11 / $13.99"],["Peanut Butter","$9 / $11 / $13"],["South Sider","$9 / $11 / $13"],
+  ["Strawberry Potion","$9 / $11 / $13"],["Vanilla Wafer","$9 / $11 / $13"],["Vida DG Mix Berry","$9 / $11 / $13"]]],
+ ["Refreshers","24 / 32 oz",[
+  ["Windy City Breeze","$8 / $12"],["Pink Starburst","$8 / $12"],["Cucumber Lemonade","$8 / $12"],
+  ["Chili Mango","$8 / $12"],["Berry Burst","$8 / $12"],["Orange Mojito","$8 / $12"],["Horchata","$8 / $12"],
+  ["Cubby Bear","$8 / $12"],["Chicago Fire","$8 / $12"],["Chicago Blackhawk","$8 / $12"],["Bear Down Michelada","$8 / $12"]]],
+ ["Gourmet Protein Crepes","",[
+  ["Vida Jean Crepe","$13"],["Lincoln Park Crepe","$13"],["French Crepe","$13"],["Veggie Crepe","$13"],["Build Your Own","$13"]]],
+ ["Bowls, Waffles & Oats","",[
+  ["Happy Bowls (açaí)","$13"],["Waffles","$11"],["Banana Nut Oats","$12"],["Mixed Berry Oats","$12"],
+  ["Coconut Oats","$12"],["Chocolate / Strawberry Oats","$12"],["Red Apple Oats","$12"]]],
+ ["Coffee & Tea","16 / 24 oz",[
+  ["Caramel Macchiato","$6 / $8"],["Matcha","$6 / $8"],["Mocha","$6 / $8"],["House Blend","$6 / $8"],
+  ["Immuni-Tea","$10"],["Jean Watermelon Immuni","$13.99"],["Cranberry Chai Tea","$6"],["Peach Mango Tea","$6"],
+  ["Raspberry Mango Tea","$6"],["Lemon Cranberry Tea","$6"],["Minty Relaxation","$4"]]],
+ ["Guilt-Free Desserts","",[
+  ["Mini Protein Donut Box","$10.99"],["Donuts","$3.50"],["Banana Bread","$3.50"],["Blueberry Muffin","$3.50"],
+  ["Carrot Cake","$3.50"],["Cranberry Muffin","$3.50"],["Almond Bar","$3.50"],["Lemon Bar","$3.50"],["Meal Bar","$5"]]],
+ ["Kids & Workout","",[
+  ["Kids Strawberry Banana","$7"],["Kids Chocolate","$7"],["Kids Oreo","$7"],["Kids Vanilla","$7"],
+  ["Muscle Impact Smoothie","$11"],["Pre-Workout","$6"]]],
+ ["Add-ins & Extras","",[
+  ["Extra Protein","$3.50"],["Collagen","$4"],["Probiotic","$3.50"],["Apple Fiber","$3.50"],
+  ["Pineapple Fiber","$3.50"],["Slim Reduction","$6"]]]
+];
+document.getElementById("menu-panel").innerHTML = MENU.map(([cat,sz,items],i)=>`
+ <details${i===0?" open":""}>
+  <summary>${cat}${sz?` <small style="font-family:var(--body);font-weight:500;color:var(--ink-soft);font-size:.82rem">· ${sz}</small>`:""}
+   <span style="margin-left:auto" class="cnt">${items.length} items</span><span class="ic">+</span></summary>
+  <div class="items">${items.map(([n,p])=>`<div class="it"><b>${n}</b><i></i><em>${p}</em></div>`).join("")}</div>
+ </details>`).join("");
+
+/* ---------- gallery ---------- */
+const GAL=[["de3d4963-fd3c-f011-a5f1-6045bd84ccf3.png","m-b","Caramel smoothie with Vida Jean sticker"],
+ ["c753136a-fd3c-f011-a5f1-6045bd84ccf3.png","m-a","Aloha Piña Colada with fresh pineapple"],
+ ["fd05b1b2-fd3c-f011-a5f1-6045bd84ccf3.png","m-d","Coffee and blueberry muffin"],
+ ["0fd43d98-fd3c-f011-a5f1-6045bd84ccf3.png","m-c","Fresh menu item"],
+ ["0e0aec75-fd3c-f011-a5f1-6045bd84ccf3.png","m-e","From the counter"],
+ ["c2b0bf84-fd3c-f011-a5f1-6045bd84ccf3.png","m-f","Made fresh daily"]];
+document.getElementById("masonry").innerHTML=GAL.map(([f,cl,alt])=>
+ `<a class="${cl}" href="${CDN+f}" target="_blank" rel="noopener"><img loading="lazy" src="${CDN+f}" alt="${alt}"></a>`).join("");
+
+/* ---------- chrome ---------- */
+const hdr=document.getElementById("hdr"),mbar=document.getElementById("mbar");
+addEventListener("scroll",()=>{
+  hdr.classList.toggle("on",scrollY>40);
+  mbar.classList.toggle("on",scrollY>innerHeight*2.5);
+},{passive:true});
+document.getElementById("lane").innerHTML+=document.getElementById("lane").innerHTML;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

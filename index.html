@@ -8,7 +8,7 @@
 <meta property="og:title" content="Vida Jean Spot — Healthy never tasted this happy">
 <meta property="og:description" content="4.9-star smoothies, açaí bowls, crepes & guilt-free treats in Downers Grove. Scroll to fly through our little world.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/de3d4963-fd3c-f011-a5f1-6045bd84ccf3.png">
+<meta property="og:image" content="https://gyussce.github.io/VidaJean/photos/mocha-bliss.webp">
 <link rel="icon" href="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/6300660d-581e-f011-8b3d-6045bd84ccf3.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,12 +162,26 @@ section{position:relative}
 
 /* gallery */
 #gallery{background:var(--bg-deep)}
-.masonry{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:130px;gap:16px}
-.masonry a{border-radius:18px;overflow:hidden;display:block;position:relative;box-shadow:var(--shadow)}
-.masonry img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.6,.2,1)}
-.masonry a:hover img{transform:scale(1.07)}
-.m-a{grid-row:span 3}.m-b{grid-row:span 4}.m-c{grid-row:span 2}.m-d{grid-row:span 3}
-.m-e{grid-row:span 3}.m-f{grid-row:span 2}
+.masonry{columns:4;column-gap:16px}
+.masonry button{display:block;width:100%;margin:0 0 16px;padding:0;border:0;background:none;cursor:zoom-in;border-radius:18px;overflow:hidden;position:relative;box-shadow:var(--shadow);break-inside:avoid;-webkit-column-break-inside:avoid}
+.masonry img{width:100%;height:auto;display:block;background:var(--bg);transition:transform .7s cubic-bezier(.2,.6,.2,1)}
+.masonry button:hover img{transform:scale(1.05)}
+.masonry button::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(28,23,18,.32),transparent 45%);opacity:0;transition:opacity .3s}
+.masonry button:hover::after,.masonry button:focus-visible::after{opacity:1}
+.masonry button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:500;display:none;place-items:center;background:rgba(20,16,12,.93);backdrop-filter:blur(6px);padding:clamp(12px,3vw,40px)}
+.lb.on{display:grid}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-height:100%}
+.lb img{max-width:min(1100px,92vw);max-height:78dvh;width:auto;height:auto;border-radius:16px;box-shadow:0 40px 90px -20px rgba(0,0,0,.7)}
+.lb figcaption{color:rgba(255,253,247,.86);font-size:.95rem;text-align:center;max-width:60ch}
+.lb .x,.lb .nv{position:absolute;border:0;background:rgba(255,253,247,.12);color:var(--cream);width:52px;height:52px;border-radius:50%;cursor:pointer;display:grid;place-items:center;font-size:1.5rem;line-height:1;transition:background .2s}
+.lb .x:hover,.lb .nv:hover{background:rgba(255,253,247,.26)}
+.lb .x{top:18px;right:18px}
+.lb .prev{left:18px;top:50%;transform:translateY(-50%)}
+.lb .next{right:18px;top:50%;transform:translateY(-50%)}
+.lb .count{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);color:rgba(255,253,247,.6);font-size:.82rem;letter-spacing:.1em}
+body.lb-open{overflow:hidden}
 
 /* reviews */
 #reviews .grid{display:grid;grid-template-columns:.9fr 1.6fr;gap:clamp(26px,4vw,60px);align-items:start}
@@ -241,7 +255,7 @@ footer .tiny a{color:rgba(255,253,247,.55)}
   .cards{grid-template-columns:repeat(2,1fr)}
   #reviews .grid,#story .grid,#visit .grid{grid-template-columns:1fr}
   .score{position:static}
-  .masonry{grid-template-columns:repeat(2,1fr);grid-auto-rows:120px}
+  .masonry{columns:2}
 }
 @media (max-width:860px),(hover:none) and (pointer:coarse){
   /* phones/tablets: drop the SVG micro-animations and layer promotion — they
@@ -260,6 +274,10 @@ footer .tiny a{color:rgba(255,253,247,.55)}
   .rail{right:8px;gap:15px}.rail span{display:none}
   .mbar{display:flex}
   .cards{grid-template-columns:1fr}
+  .masonry{columns:2;column-gap:12px}
+  .masonry button{margin-bottom:12px;border-radius:14px}
+  .lb .nv{width:44px;height:44px}
+  .lb .prev{left:8px}.lb .next{right:8px}
   #menu .items{grid-template-columns:1fr}
   #gift .in{flex-direction:column;align-items:flex-start}
   footer{padding-bottom:150px}
@@ -320,27 +338,51 @@ footer .tiny a{color:rgba(255,253,247,.55)}
     </div>
     <div class="cards">
       <article class="card reveal">
-        <div class="ph"><img loading="lazy" src="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/de3d4963-fd3c-f011-a5f1-6045bd84ccf3.png" alt="Caramel smoothie with dome lid and Vida Jean sticker"></div>
-        <div class="bd">
-          <span class="tag" style="background:#F9E7CF;color:#8a5a1d">Most loved</span>
-          <div class="rw"><h3>Banana Caramel Pecan</h3><span class="pr">$9–13</span></div>
-          <p>Caramel-swirled, crowned with cookie dust. Comes in 16, 24 or 32 oz — regulars go 24.</p>
-        </div>
-      </article>
-      <article class="card reveal" style="transition-delay:.08s">
-        <div class="ph"><img loading="lazy" src="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/c753136a-fd3c-f011-a5f1-6045bd84ccf3.png" alt="Aloha Piña Colada smoothie with pineapple and mini donut"></div>
+        <div class="ph"><img loading="lazy" src="photos/green-machine-t.webp" alt="Two Vida Green Machine smoothies"></div>
         <div class="bd">
           <span class="tag" style="background:#E4F0E0;color:#2F7D4F">Reviewer pick</span>
-          <div class="rw"><h3>Aloha Piña Colada</h3><span class="pr">$9–13</span></div>
-          <p>Pineapple + coconut, topped with a protein mini donut. A whole vacation in a cup.</p>
+          <div class="rw"><h3>Vida Green Machine</h3><span class="pr">$9 / $11 / $13</span></div>
+          <p>The one regulars send their friends in for. Spinach, fruit and zero compromise.</p>
         </div>
       </article>
-      <article class="card reveal" style="transition-delay:.16s">
-        <div class="ph"><img loading="lazy" src="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/fd05b1b2-fd3c-f011-a5f1-6045bd84ccf3.png" alt="Vida Jean coffee cup with blueberry muffin"></div>
+      <article class="card reveal" style="transition-delay:.06s">
+        <div class="ph"><img loading="lazy" src="photos/acai-bowl-t.webp" alt="Acai happy bowl with strawberry, mango, banana and blueberry"></div>
         <div class="bd">
-          <span class="tag" style="background:#F7DDE3;color:#B23A56">Morning ritual</span>
-          <div class="rw"><h3>Coffee + Guilt-Free Muffin</h3><span class="pr">$6 + $3.50</span></div>
-          <p>House blend, matcha or caramel macchiato — with a blueberry muffin that tastes like a treat, not a cheat.</p>
+          <span class="tag" style="background:#EFE2F5;color:#6D3E8A">Happy Bowls</span>
+          <div class="rw"><h3>Acai Bowl</h3><span class="pr">$13</span></div>
+          <p>Thick acai base under strawberry, mango, banana, blueberry and granola.</p>
+        </div>
+      </article>
+      <article class="card reveal" style="transition-delay:.12s">
+        <div class="ph"><img loading="lazy" src="photos/protein-donuts-t.webp" alt="Guilt-free protein donuts on a dessert plate"></div>
+        <div class="bd">
+          <span class="tag" style="background:#F9E7CF;color:#8a5a1d">Most loved</span>
+          <div class="rw"><h3>Mini Protein Donuts</h3><span class="pr">$10.99 / box</span></div>
+          <p>The dulce de leche one gets named in reviews. Dessert that works for you.</p>
+        </div>
+      </article>
+      <article class="card reveal" style="transition-delay:.06s">
+        <div class="ph"><img loading="lazy" src="photos/watermelon-dream-t.webp" alt="Watermelon refresher over ice"></div>
+        <div class="bd">
+          <span class="tag" style="background:#F7DDE3;color:#B23A56">Refreshers</span>
+          <div class="rw"><h3>Watermelon &amp; friends</h3><span class="pr">$8 / $12</span></div>
+          <p>Eleven refreshers, from Cucumber Lemonade to Windy City Breeze. 24 or 32 oz.</p>
+        </div>
+      </article>
+      <article class="card reveal" style="transition-delay:.12s">
+        <div class="ph"><img loading="lazy" src="photos/waffle-breakfast-t.webp" alt="Waffle breakfast board with fruit and iced coffee"></div>
+        <div class="bd">
+          <span class="tag" style="background:#F9E7CF;color:#8a5a1d">All day</span>
+          <div class="rw"><h3>Waffles &amp; Protein Crepes</h3><span class="pr">$11 / $13</span></div>
+          <p>Gourmet crepes built your way, or waffles loaded with fruit and granola.</p>
+        </div>
+      </article>
+      <article class="card reveal" style="transition-delay:.18s">
+        <div class="ph"><img loading="lazy" src="photos/cappuccino-cozy-t.webp" alt="Cappuccino in a double-walled glass mug"></div>
+        <div class="bd">
+          <span class="tag" style="background:#E7E3DA;color:#5A4634">Morning ritual</span>
+          <div class="rw"><h3>Coffee &amp; Matcha</h3><span class="pr">$6 / $8</span></div>
+          <p>House blend, mocha, caramel macchiato or matcha — hot or over ice.</p>
         </div>
       </article>
     </div>
@@ -373,9 +415,16 @@ footer .tiny a{color:rgba(255,253,247,.55)}
     <div class="sec-head reveal">
       <span class="eyebrow">Our gallery</span>
       <h2>Made fresh. Styled with love.</h2>
-      <p>Straight from the counter at The Grove — no filters needed.</p>
+      <p>Every cup, bowl and crepe that leaves our counter at The Grove.</p>
     </div>
     <div class="masonry reveal" id="masonry"><!-- gallery injected --></div>
+  </div>
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="x" id="lb-x" aria-label="Close">&#10005;</button>
+    <button class="nv prev" id="lb-prev" aria-label="Previous photo">&#8249;</button>
+    <button class="nv next" id="lb-next" aria-label="Next photo">&#8250;</button>
+    <figure><img id="lb-img" src="" alt=""><figcaption id="lb-cap"></figcaption></figure>
+    <span class="count" id="lb-count"></span>
   </div>
 </section>
 
@@ -452,7 +501,7 @@ footer .tiny a{color:rgba(255,253,247,.55)}
       </div>
     </div>
     <div class="ph reveal" style="border-radius:22px;overflow:hidden;box-shadow:var(--shadow)">
-      <img loading="lazy" src="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/f2822aa3-fd3c-f011-a5f1-6045bd84ccf3.png" alt="Signature Vida Jean Spot smoothie">
+      <img loading="lazy" src="photos/garden-salad-t.webp" alt="Fresh garden salad bowl with mango and greens">
     </div>
   </div>
 </section>
@@ -1034,15 +1083,58 @@ document.getElementById("menu-panel").innerHTML = MENU.map(([cat,sz,items],i)=>`
   <div class="items">${items.map(([n,p])=>`<div class="it"><b>${n}</b><i></i><em>${p}</em></div>`).join("")}</div>
  </details>`).join("");
 
-/* ---------- gallery ---------- */
-const GAL=[["de3d4963-fd3c-f011-a5f1-6045bd84ccf3.png","m-b","Caramel smoothie with Vida Jean sticker"],
- ["c753136a-fd3c-f011-a5f1-6045bd84ccf3.png","m-a","Aloha Piña Colada with fresh pineapple"],
- ["fd05b1b2-fd3c-f011-a5f1-6045bd84ccf3.png","m-d","Coffee and blueberry muffin"],
- ["0fd43d98-fd3c-f011-a5f1-6045bd84ccf3.png","m-c","Fresh menu item"],
- ["0e0aec75-fd3c-f011-a5f1-6045bd84ccf3.png","m-e","From the counter"],
- ["c2b0bf84-fd3c-f011-a5f1-6045bd84ccf3.png","m-f","Made fresh daily"]];
-document.getElementById("masonry").innerHTML=GAL.map(([f,cl,alt])=>
- `<a class="${cl}" href="${CDN+f}" target="_blank" rel="noopener"><img loading="lazy" src="${CDN+f}" alt="${alt}"></a>`).join("");
+/* ---------- gallery + lightbox ---------- */
+const GAL=[
+ ["mocha-bliss","Chocolate mocha frappe topped with whipped cream and drizzle"],
+ ["acai-bowl","Acai happy bowl with strawberry, mango, banana and blueberry"],
+ ["green-machine","Two Vida Green Machine smoothies"],
+ ["waffle-burst","Protein waffles bursting with berries and granola"],
+ ["watermelon-dream","Watermelon refresher over ice"],
+ ["coffee-shadow","Iced house blend coffee in a Vida Jean Spot cup"],
+ ["berry-sip","Mixed berry smoothie with granola topping"],
+ ["mango-refresher","Mango Madness refresher over crushed ice"],
+ ["matcha-succulents","Iced matcha latte among succulents"],
+ ["protein-donuts","Guilt-free protein donuts on a dessert plate"],
+ ["blue-latte-dusk","Blue matcha latte in a glass mug"],
+ ["waffle-breakfast","Waffle breakfast board with fruit and iced coffee"],
+ ["berry-splash","Layered berry refresher caught mid-splash"],
+ ["cucumber-forest","Cucumber lemonade refresher"],
+ ["garden-salad","Fresh garden salad bowl with mango and greens"],
+ ["mango-vibe","Mango green smoothie with a straw"],
+ ["cappuccino-cozy","Cappuccino in a double-walled glass mug"],
+ ["pink-seaside","Pink Starburst refresher by the sea"],
+ ["berry-granola-splash","Mixed berry granola smoothie mid-splash"],
+ ["caramel-latte","Caramel latte in a Vida Jean Spot cup"],
+ ["beach-breeze","Windy City Breeze refresher at the beach"],
+ ["coffee-tray","Iced coffee served on a wooden tray"],
+ ["iced-coffee-zen","Iced coffee with cinnamon on raked sand"],
+];
+document.getElementById("masonry").innerHTML=GAL.map(([s,alt],i)=>
+ `<button type="button" data-i="${i}" aria-label="View: ${alt}"><img loading="lazy" decoding="async" src="photos/${s}-t.webp" alt="${alt}"></button>`).join("");
+
+(function lightbox(){
+  const lb=document.getElementById('lb'),img=document.getElementById('lb-img'),
+        cap=document.getElementById('lb-cap'),cnt=document.getElementById('lb-count');
+  let i=0,last=null;
+  const show=n=>{i=(n+GAL.length)%GAL.length;const[s,alt]=GAL[i];
+    img.src=`photos/${s}.webp`;img.alt=alt;cap.textContent=alt;cnt.textContent=`${i+1} / ${GAL.length}`;
+    // preload neighbours
+    [GAL[(i+1)%GAL.length][0],GAL[(i-1+GAL.length)%GAL.length][0]].forEach(x=>{const p=new Image();p.src=`photos/${x}.webp`});};
+  const open=n=>{last=document.activeElement;show(n);lb.classList.add('on');document.body.classList.add('lb-open');document.getElementById('lb-x').focus()};
+  const close=()=>{lb.classList.remove('on');document.body.classList.remove('lb-open');img.src='';if(last)last.focus()};
+  document.getElementById('masonry').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)open(+b.dataset.i)});
+  document.getElementById('lb-x').onclick=close;
+  document.getElementById('lb-prev').onclick=()=>show(i-1);
+  document.getElementById('lb-next').onclick=()=>show(i+1);
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')close()});
+  addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(i+1);else if(e.key==='ArrowLeft')show(i-1)});
+  // swipe on touch
+  let x0=null;
+  lb.addEventListener('touchstart',e=>{x0=e.changedTouches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>52)show(dx<0?i+1:i-1);x0=null},{passive:true});
+})();
 
 /* ---------- chrome ---------- */
 const hdr=document.getElementById("hdr"),mbar=document.getElementById("mbar");

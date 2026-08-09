@@ -12,7 +12,7 @@
 <link rel="icon" href="https://cdn01.s4shops.com/skytabweb/uploads/bf496606-c61a-f011-8b3d-6045bd84ccf3/6300660d-581e-f011-8b3d-6045bd84ccf3.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Shadows+Into+Light&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Vida Jean Spot",
 "servesCuisine":["Smoothies","Juice","Açaí bowls","Crepes","Healthy"],
@@ -29,18 +29,26 @@
   --bg:#F7F1E4; --bg-deep:#F1E7D2; --ink:#28211A; --ink-soft:#6E6152;
   --green:#2F7D4F; --matcha:#8FB98A; --mango:#F2A03D; --caramel:#C1793F;
   --berry:#D94F70; --cream:#FFFDF7; --accent:var(--green);
-  --disp:"Fraunces",Georgia,serif; --body:"Inter",-apple-system,system-ui,sans-serif;
+  /* Type system: Oswald = Balboa-class condensed grotesque (display/UI),
+     Shadows Into Light = handwritten accent + feature headlines, Inter = body. */
+  --disp:"Oswald","Haettenschweiler","Arial Narrow",sans-serif;
+  --script:"Shadows Into Light","Bradley Hand",cursive;
+  --body:"Inter",-apple-system,system-ui,sans-serif;
   --rad:22px; --shadow:0 20px 60px -18px rgba(40,33,26,.22);
 }
 *{box-sizing:border-box} html{scroll-behavior:smooth}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit}
-h1,h2,h3{font-family:var(--disp);line-height:1.04;letter-spacing:-.01em;margin:0}
+/* Oswald is condensed + caps-led: tighter leading, positive tracking, uppercase.
+   Shadows Into Light renders small for its point size, so .script bumps up. */
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.06;letter-spacing:.012em;margin:0;text-transform:uppercase}
+.script{font-family:var(--script);font-weight:400;text-transform:none;letter-spacing:0;line-height:1.18}
+.script em{font-style:normal;color:var(--accent)}
 .wrap{width:min(1180px,92vw);margin:0 auto}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--disp);font-weight:500;font-size:.86rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
 .eyebrow::before{content:"";width:22px;height:2px;background:var(--accent);border-radius:2px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:600;font-size:.95rem;padding:14px 26px;border-radius:999px;transition:transform .22s,box-shadow .22s,background .22s;cursor:pointer;border:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-family:var(--disp);font-weight:500;font-size:1.02rem;letter-spacing:.07em;text-transform:uppercase;padding:14px 28px;border-radius:999px;transition:transform .22s,box-shadow .22s,background .22s;cursor:pointer;border:0}
 .btn-primary{color:#fff;background:var(--green);box-shadow:0 14px 30px -12px rgba(47,125,79,.55)}
 .btn-primary:hover{transform:translateY(-2px);background:#276a42}
 .btn-dark{color:var(--cream);background:var(--ink)}
@@ -56,12 +64,12 @@ h1,h2,h3{font-family:var(--disp);line-height:1.04;letter-spacing:-.01em;margin:0
 .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
 .brand img{height:44px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.18))}
-.brand b{font-family:var(--disp);font-weight:700;font-size:1.14rem;letter-spacing:.01em;white-space:nowrap}
-.brand small{display:block;font-size:.63rem;letter-spacing:.34em;font-weight:600;color:var(--ink-soft);text-transform:uppercase}
+.brand b{font-family:var(--disp);font-weight:600;font-size:1.42rem;letter-spacing:.06em;white-space:nowrap;line-height:1}
+.brand small{display:block;font-family:var(--disp);font-size:.66rem;letter-spacing:.3em;font-weight:400;color:var(--ink-soft);text-transform:uppercase;margin-top:2px}
 .nav{display:flex;gap:2px;align-items:center}
-.nav a{text-decoration:none;font-size:.92rem;font-weight:500;color:var(--ink-soft);padding:9px 15px;border-radius:999px;transition:color .2s,background .2s}
+.nav a{text-decoration:none;font-family:var(--disp);font-size:1rem;font-weight:400;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);padding:9px 15px;border-radius:999px;transition:color .2s,background .2s}
 .nav a:hover{color:var(--ink);background:rgba(40,33,26,.06)}
-.hdr .btn{padding:11px 22px;font-size:.9rem}
+.hdr .btn{padding:11px 24px;font-size:.96rem}
 .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:210;background:transparent}
 .progress i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--green),var(--mango),var(--berry))}
 
@@ -95,12 +103,12 @@ h1,h2,h3{font-family:var(--disp);line-height:1.04;letter-spacing:-.01em;margin:0
 .scrim{position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 96%,transparent) 0%,color-mix(in srgb,var(--bg) 72%,transparent) 30%,color-mix(in srgb,var(--bg) 30%,transparent) 48%,transparent 62%)}
 .copylayer{position:absolute;inset:0;z-index:10;pointer-events:none}
 .copy{position:absolute;left:clamp(20px,6vw,90px);top:50%;transform:translateY(-50%);width:min(44vw,520px);opacity:0;will-change:opacity,transform}
-.copy .num{font-family:ui-monospace,Menlo,monospace;font-size:.72rem;letter-spacing:.14em;color:var(--ink-soft)}
-.copy h1,.copy h2{font-size:clamp(2.3rem,4.9vw,4rem);margin-top:14px;text-shadow:0 2px 26px color-mix(in srgb,var(--bg) 78%,transparent)}
+.copy .num{font-family:var(--disp);font-size:.86rem;letter-spacing:.24em;color:var(--ink-soft)}
+.copy h1,.copy h2{font-family:var(--script);font-weight:400;text-transform:none;letter-spacing:0;line-height:1.14;font-size:clamp(2.9rem,6.1vw,5.1rem);margin-top:16px;text-shadow:0 2px 26px color-mix(in srgb,var(--bg) 78%,transparent)}
 .copy .eyebrow{margin-top:20px}
 .copy p{margin:16px 0 0;font-size:clamp(1rem,1.3vw,1.16rem);line-height:1.6;color:color-mix(in srgb,var(--ink) 80%,var(--ink-soft));max-width:42ch;text-shadow:0 1px 14px color-mix(in srgb,var(--bg) 90%,transparent)}
 .tags{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin:22px 0 0;padding:0}
-.tags li{font-size:.82rem;font-weight:600;color:color-mix(in srgb,var(--accent) 72%,#000);padding:8px 15px;border-radius:999px;background:color-mix(in srgb,var(--accent) 13%,var(--cream));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+.tags li{font-family:var(--disp);font-size:.88rem;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--accent) 72%,#000);padding:8px 16px;border-radius:999px;background:color-mix(in srgb,var(--accent) 13%,var(--cream));border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
 .copy .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px;pointer-events:auto}
 .rail{position:absolute;right:clamp(16px,2.6vw,34px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:20px}
 .rail button{position:relative;width:14px;height:14px;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
@@ -108,7 +116,7 @@ h1,h2,h3{font-family:var(--disp);line-height:1.04;letter-spacing:-.01em;margin:0
 .rail button.on i{background:var(--accent);transform:scale(1.45);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 20%,transparent)}
 .rail span{position:absolute;right:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:.76rem;font-weight:600;background:color-mix(in srgb,var(--cream) 88%,transparent);padding:5px 11px;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none;border:1px solid rgba(40,33,26,.1)}
 .rail button:hover span,.rail button.on span{opacity:1}
-.hint{position:absolute;left:50%;bottom:26px;z-index:20;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);transition:opacity .3s}
+.hint{position:absolute;left:50%;bottom:26px;z-index:20;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:9px;font-family:var(--script);font-size:1.2rem;letter-spacing:.02em;color:var(--ink-soft);transition:opacity .3s}
 .hint i{width:22px;height:34px;border-radius:12px;border:2px solid rgba(40,33,26,.26);position:relative}
 .hint i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;border-radius:2px;background:var(--accent);transform:translateX(-50%);animation:wheel 1.7s ease-in-out infinite}
 @keyframes wheel{0%{opacity:0;top:6px}40%{opacity:1}100%{opacity:0;top:17px}}
@@ -117,7 +125,7 @@ h1,h2,h3{font-family:var(--disp);line-height:1.04;letter-spacing:-.01em;margin:0
 .ticker{background:var(--ink);color:var(--cream);overflow:hidden;padding:15px 0;position:relative;z-index:5}
 .ticker .lane{display:flex;gap:48px;white-space:nowrap;width:max-content;will-change:transform;transform:translate3d(0,0,0);animation:lane 30s linear infinite}
 @keyframes lane{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-.ticker span{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem;letter-spacing:.04em}
+.ticker span{display:inline-flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:400;font-size:1.06rem;letter-spacing:.12em;text-transform:uppercase}
 .ticker .st{color:var(--mango)}
 @media (prefers-reduced-motion:reduce){.ticker .lane{animation:none}}
 
@@ -125,7 +133,8 @@ h1,h2,h3{font-family:var(--disp);line-height:1.04;letter-spacing:-.01em;margin:0
 section{position:relative}
 .sec{padding:clamp(70px,9vw,120px) 0}
 .sec-head{max-width:640px;margin-bottom:clamp(34px,5vw,56px)}
-.sec-head h2{font-size:clamp(2rem,3.8vw,3.1rem);margin-top:14px}
+.sec-head h2{font-size:clamp(2.2rem,4.2vw,3.5rem);margin-top:14px}
+.sec-head h2.script{font-size:clamp(2.6rem,5vw,4.2rem)}
 .sec-head p{color:var(--ink-soft);font-size:1.05rem;line-height:1.65;margin:14px 0 0}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.6,.2,1),transform .7s cubic-bezier(.2,.6,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -139,16 +148,16 @@ section{position:relative}
 .card:hover .ph img{transform:scale(1.06)}
 .card .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card .rw{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.card h3{font-size:1.28rem}
-.card .pr{font-family:var(--disp);font-weight:700;color:var(--green);font-size:1.15rem;white-space:nowrap}
+.card h3{font-size:1.5rem;letter-spacing:.03em}
+.card .pr{font-family:var(--disp);font-weight:500;color:var(--green);font-size:1.24rem;white-space:nowrap;letter-spacing:.02em}
 .card p{margin:0;color:var(--ink-soft);font-size:.93rem;line-height:1.55}
-.card .tag{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:999px;margin-bottom:2px}
+.card .tag{align-self:flex-start;font-family:var(--disp);font-size:.8rem;font-weight:400;letter-spacing:.13em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:2px}
 
 /* menu */
 #menu .panel{background:var(--cream);border-radius:var(--rad);box-shadow:var(--shadow);overflow:hidden}
 #menu details{border-bottom:1px solid rgba(40,33,26,.08)}
 #menu details:last-child{border-bottom:0}
-#menu summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 28px;cursor:pointer;font-family:var(--disp);font-weight:600;font-size:1.22rem}
+#menu summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:22px 28px;cursor:pointer;font-family:var(--disp);font-weight:500;font-size:1.4rem;letter-spacing:.04em;text-transform:uppercase}
 #menu summary::-webkit-details-marker{display:none}
 #menu summary .cnt{font-family:var(--body);font-size:.8rem;font-weight:600;color:var(--ink-soft);background:var(--bg);padding:5px 12px;border-radius:999px}
 #menu summary .ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);transition:transform .3s;flex:none}
@@ -157,7 +166,7 @@ section{position:relative}
 #menu .it{display:flex;align-items:baseline;gap:8px;padding:9px 0;border-bottom:1px dashed rgba(40,33,26,.12);font-size:.95rem}
 #menu .it b{font-weight:500}
 #menu .it i{flex:1;border-bottom:0;min-width:14px}
-#menu .it em{font-style:normal;font-weight:700;color:var(--green);font-family:var(--disp)}
+#menu .it em{font-style:normal;font-weight:500;color:var(--green);font-family:var(--disp);font-size:1.04rem;letter-spacing:.02em}
 .menu-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px;justify-content:center}
 
 /* gallery */
@@ -186,7 +195,7 @@ body.lb-open{overflow:hidden}
 /* reviews */
 #reviews .grid{display:grid;grid-template-columns:.9fr 1.6fr;gap:clamp(26px,4vw,60px);align-items:start}
 .score{background:var(--ink);color:var(--cream);border-radius:var(--rad);padding:clamp(28px,3.4vw,44px);position:sticky;top:110px}
-.score .big{font-family:var(--disp);font-size:clamp(4rem,7vw,5.6rem);font-weight:700;line-height:1}
+.score .big{font-family:var(--disp);font-size:clamp(4.4rem,7.6vw,6.2rem);font-weight:600;line-height:1;letter-spacing:.01em}
 .score .stars{color:var(--mango);font-size:1.5rem;letter-spacing:3px;margin:8px 0 4px}
 .score p{color:rgba(255,253,247,.72);margin:6px 0 0;font-size:.95rem;line-height:1.55}
 .score .bars{margin:20px 0 6px;display:grid;gap:7px}
@@ -202,9 +211,9 @@ body.lb-open{overflow:hidden}
 .rev .meta{font-size:.8rem;color:var(--ink-soft)}
 .rev .st{color:var(--mango);font-size:.95rem;letter-spacing:2px}
 .rev p{margin:0;line-height:1.65;color:color-mix(in srgb,var(--ink) 86%,var(--ink-soft));font-size:.97rem}
-.rev .reply{margin-top:14px;padding:13px 16px;border-left:3px solid var(--matcha);background:var(--bg);border-radius:0 12px 12px 0;font-size:.88rem;color:var(--ink-soft)}
+.rev .reply{margin-top:14px;padding:13px 16px;border-left:3px solid var(--matcha);background:var(--bg);border-radius:0 12px 12px 0;font-family:var(--script);font-size:1.1rem;line-height:1.4;color:var(--ink-soft)}
 .quotes{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
-.quotes span{font-size:.86rem;font-weight:500;background:var(--cream);border:1px solid rgba(40,33,26,.1);padding:10px 16px;border-radius:999px;color:var(--ink-soft)}
+.quotes span{font-family:var(--script);font-size:1.16rem;background:var(--cream);border:1px solid rgba(40,33,26,.1);padding:11px 18px;border-radius:999px;color:var(--ink-soft)}
 
 /* story */
 #story .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center}
@@ -212,7 +221,7 @@ body.lb-open{overflow:hidden}
 #story .ph img{width:100%;height:100%;object-fit:cover}
 #story p{color:var(--ink-soft);line-height:1.75;font-size:1.04rem;margin:16px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.chips span{font-size:.85rem;font-weight:600;padding:9px 16px;border-radius:999px;background:var(--cream);box-shadow:0 6px 18px -8px rgba(40,33,26,.25)}
+.chips span{font-family:var(--disp);font-size:.94rem;font-weight:400;letter-spacing:.07em;text-transform:uppercase;padding:9px 17px;border-radius:999px;background:var(--cream);box-shadow:0 6px 18px -8px rgba(40,33,26,.25)}
 
 /* visit */
 #visit{background:var(--ink);color:var(--cream)}
@@ -222,7 +231,7 @@ body.lb-open{overflow:hidden}
 #visit .rows{margin-top:30px;display:grid;gap:4px}
 #visit .row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,253,247,.12)}
 #visit .row .ic{width:42px;height:42px;border-radius:12px;background:rgba(255,253,247,.08);display:grid;place-items:center;flex:none;color:var(--mango)}
-#visit .row b{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,253,247,.55);margin-bottom:3px;font-weight:600}
+#visit .row b{display:block;font-family:var(--disp);font-size:.84rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,253,247,.55);margin-bottom:3px;font-weight:400}
 #visit .row a{color:var(--cream);text-decoration:none;font-size:1.02rem}
 #visit .row a:hover{color:var(--mango)}
 #visit .row span{font-size:1.02rem}
@@ -233,7 +242,7 @@ body.lb-open{overflow:hidden}
 /* gift */
 #gift .in{background:linear-gradient(120deg,var(--green),#1f5c38 55%,#17462b);border-radius:calc(var(--rad) + 6px);padding:clamp(36px,5vw,60px);display:flex;align-items:center;justify-content:space-between;gap:26px;color:var(--cream);box-shadow:var(--shadow);position:relative;overflow:hidden}
 #gift .in::after{content:"";position:absolute;right:-30px;bottom:-60px;width:230px;height:230px;opacity:.14;transform:rotate(-12deg);background:radial-gradient(circle at 50% 38%,#fff 0 34%,transparent 35%),linear-gradient(#fff,#fff) 50% 0/26px 100% no-repeat,linear-gradient(#fff,#fff) 0 55%/100% 26px no-repeat;border:10px solid #fff;border-radius:26px}
-#gift h2{color:var(--cream);font-size:clamp(1.7rem,3vw,2.4rem)}
+#gift h2{color:var(--cream);font-size:clamp(2.1rem,3.7vw,3rem)}
 #gift p{color:rgba(255,253,247,.8);margin:10px 0 0;max-width:46ch;line-height:1.6}
 
 /* footer */
@@ -241,7 +250,7 @@ footer{background:#1C1712;color:rgba(255,253,247,.75);padding:56px 0 110px}
 footer .grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
 footer .brand b{color:var(--cream)}
 footer nav{display:grid;gap:9px}
-footer nav a{color:rgba(255,253,247,.65);text-decoration:none;font-size:.93rem}
+footer nav a{color:rgba(255,253,247,.65);text-decoration:none;font-family:var(--disp);font-size:1rem;letter-spacing:.07em;text-transform:uppercase;font-weight:400}
 footer nav a:hover{color:var(--mango)}
 footer .tiny{margin-top:36px;padding-top:22px;border-top:1px solid rgba(255,253,247,.1);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.78rem;color:rgba(255,253,247,.4)}
 footer .tiny a{color:rgba(255,253,247,.55)}
@@ -269,7 +278,9 @@ footer .tiny a{color:rgba(255,253,247,.55)}
   .hdr .btn{display:none}
   .brand img{height:38px}
   .copy{left:5vw;right:5vw;top:auto;bottom:calc(clamp(58px,12dvh,110px) + env(safe-area-inset-bottom));transform:none;width:auto}
-  .copy h1,.copy h2{font-size:clamp(2rem,8vw,2.8rem)}
+  .copy h1,.copy h2{font-size:clamp(2.4rem,9.4vw,3.4rem)}
+  .sec-head h2.script{font-size:clamp(2.2rem,8.6vw,3rem)}
+  .brand b{font-size:1.24rem}
   .scrim{background:linear-gradient(0deg,var(--bg) 6%,color-mix(in srgb,var(--bg) 72%,transparent) 42%,transparent 72%)}
   .rail{right:8px;gap:15px}.rail span{display:none}
   .mbar{display:flex}
@@ -414,7 +425,7 @@ footer .tiny a{color:rgba(255,253,247,.55)}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">Our gallery</span>
-      <h2>Made fresh. Styled with love.</h2>
+      <h2 class="script">Made fresh. Styled with love.</h2>
       <p>Every cup, bowl and crepe that leaves our counter at The Grove.</p>
     </div>
     <div class="masonry reveal" id="masonry"><!-- gallery injected --></div>
@@ -433,7 +444,7 @@ footer .tiny a{color:rgba(255,253,247,.55)}
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow">From Google reviews</span>
-      <h2>Downers Grove keeps coming back.</h2>
+      <h2 class="script">Downers Grove keeps coming back.</h2>
     </div>
     <div class="grid">
       <aside class="score reveal">
@@ -490,7 +501,7 @@ footer .tiny a{color:rgba(255,253,247,.55)}
   <div class="wrap grid" style="display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center">
     <div class="reveal">
       <span class="eyebrow">Our story</span>
-      <h2 style="font-size:clamp(2rem,3.6vw,3rem);margin-top:14px">Food that nourishes body <em style="font-style:italic;color:var(--green)">and</em> soul.</h2>
+      <h2 class="script" style="font-size:clamp(2.5rem,4.6vw,3.9rem);margin-top:16px">Food that nourishes body <em>and</em> soul.</h2>
       <p>Vida Jean Spot is a family-run haven for the health-conscious in Downers Grove. Every smoothie, bowl and crepe is made with love from the freshest ingredients — sourced locally whenever possible.</p>
       <p>Come for the Green Machine, stay for the selfie wall. This is where healthy and happy come together.</p>
       <div class="chips">
@@ -512,7 +523,7 @@ footer .tiny a{color:rgba(255,253,247,.55)}
     <div class="in reveal">
       <div>
         <span class="eyebrow" style="color:#CDEBd8">Give the gift of Vida</span>
-        <h2>Gift cards for your favorite healthy human.</h2>
+        <h2 class="script">Gift cards for your favorite healthy human.</h2>
         <p>Digital gift cards, delivered instantly. Smoothies make excellent presents.</p>
       </div>
       <a class="btn" style="background:var(--cream);color:var(--ink);flex:none" href="https://services.shift4.com/gc/VIDAJEANSPOT" target="_blank" rel="noopener">Buy a gift card</a>
@@ -525,7 +536,7 @@ footer .tiny a{color:rgba(255,253,247,.55)}
   <div class="wrap grid">
     <div class="reveal">
       <span class="eyebrow">Visit us</span>
-      <h2 style="font-size:clamp(2rem,3.6vw,3rem);margin-top:14px">Find us in The Grove.</h2>
+      <h2 style="font-size:clamp(2.2rem,4vw,3.4rem);margin-top:14px">Find us in The Grove.</h2>
       <div class="rows">
         <div class="row"><div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Address</b><a href="https://www.google.com/maps/dir/?api=1&destination=Vida+Jean+Spot+1202F+75th+St+Downers+Grove+IL+60516" target="_blank" rel="noopener">1202F 75th St, Downers Grove, IL 60516</a></div></div>
         <div class="row"><div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><b>Hours</b><span>Opens 10 AM — <a href="https://www.google.com/maps/place/Vida+Jean+Spot/@41.7520681,-88.0140341,17z/" target="_blank" rel="noopener">check today's hours</a></span></div></div>

@@ -10,5 +10,9 @@ High-converting landing page for [Vida Jean Spot](https://vidajeanspot.com) (jui
 - Flight mechanic and pacing (scroll bands, linger easing, crossfade, route rail, reduced-motion fallback) adapted from [oso95/scroll-world](https://github.com/oso95/scroll-world) (MIT).
 - Everything else: full menu with live prices, Google review social proof, gallery, ordering and gift-card CTAs (Shift4/SkyTab), map, JSON-LD, mobile sticky order bar.
 
+## Theme — "Emerald Reserve"
+Deep forest-emerald grounds, illuminated jade gem surfaces and gold-foil linework, modelled on a lacquered emerald-and-gold confectionery box. Palette tokens live in `:root` (`--void/--bg/--surface`, the emerald ramp `--emerald-deep → --jade-glow`, and `--gold-deep/--gold/--gold-lit`); the reusable surface recipes are `--gem`, `--gem-lit` and `--foil`. Display type is Cormorant Garamond with Oswald for letterspaced labels and Shadows Into Light kept only as a small script flourish. A gold chestnut-leaf motif recurs across the dioramas and the gift-card panel.
+
 ## Files
-- `index.html` — the entire site (styles, scenes, engine inline; photos hotlinked from the cafe's own CDN).
+- `index.html` — the entire site (styles, scenes, engine inline).
+- `photos/` — every image the site uses, including `logo-vidajean.png` (the logo, now served locally instead of from the SkyTab CDN).
